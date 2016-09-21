@@ -18,7 +18,7 @@ const fs = require('fs');
 
 怎么用这个 fs 库呢？官方参考文档里罗列了很多函数。最开始的一段必读，其中一个重要的点是所有的函数有异步（funcName）和同步（funcNameSync）两个版本。nodejs 异步处理的名声在外，哪有不用的异步道理！即使我暂时还没打算用 promise，callback hell 应该在可控范围内 ;~)
 
-另一个重要的点则是 fs 库所有异步函数的末尾参数都是 callback，而 callback 函数的第一个参数传递可能发生的异常，方便及时处理。搜索“readfile”，我找到了我要的函数。要实现读入文本文件并照样输出到命令行，只需要再指定文本的编码即可。比如：
+另一个重要的点则是 fs 库所有异步函数的末尾参数都是 callback，而 callback 函数的第一个参数用来传递可能发生的异常，方便及时处理。搜索“readfile”，我找到了我要的函数。要实现读入文本文件并照样输出到命令行，只需要再指定文本的编码即可。比如：
 ```javascript
 fs.readFile('tmp.txt', 'utf8', function (err, data) {
     if (err) console.log(err);
@@ -32,11 +32,11 @@ ReferenceError: document is not defined
 ```
 我无知地认为 nodejs 会自带网页解析功能的@~@ 于是犹豫最初选择 nodejs 是否有必要了。没有网页解析，javascript 哪能跟 clojure 比 -_-!
 
-搜索了一下怎么在 nodejs 上解析网页生成 DOM。我失望的劲儿慢慢缓过去了，开始意识到其实 nodejs 在解析网页方面依然有优势。技术上我还没本事做客观评价，但我相信一个社区的组成对其技术发展方向会有很大影响。nodejs 社区的开发者多来自前端，在 DOM 里游走是必备技能，同时也是对 HTML 新标准跟进最及时的群体。那么他们用得最多的库应该不错！我选定了搜索结果第一条：jsdom。
+搜索了一下怎么在 nodejs 上解析网页生成 DOM。我失望的劲儿慢慢缓过去了，开始意识到其实 nodejs 在解析网页方面依然有优势。技术上我还没本事做客观评价，但我相信一个社区的组成对其技术发展方向会有很大影响。nodejs 社区的开发者多来自前端，在 DOM 里游走是必备技能，同时前端开发者也是对 HTML 新标准跟进最及时的群体。那么他们用得最多的库应该不错！我选定了搜索结果第一条：jsdom。
 
-jsdom 不是 nodejs 自带的，需要安装。所来惭愧，这也是我接触 js 以来第一次通过 npm 安装函数库。很简单，在已经配置好环境变量的 nodejs 命令行里，输入`npm install jsdom`，就会从网上下载 jsdom。像我是第一次安装非自带库，npm 默认在当前位置创建了 node_modules/，并把下载下来的包存在里面。
+jsdom 不是 nodejs 自带的，需要安装。说来惭愧，这也是我接触 js 以来第一次通过 npm 安装函数库。很简单，在已经配置好环境变量的 nodejs 命令行里，输入`npm install jsdom`，就会从网上下载 jsdom。像我是第一次安装非自带库的，npm 默认在当前位置创建了 node_modules/，并把下载下来的包存里面。
 
-在代码里载入 jsdom 的方法和 fs 一样：
+在代码里载入 jsdom 的方法和载入 fs 的一样：
 ```javascript
 const dom = require('jsdom');
 ```
