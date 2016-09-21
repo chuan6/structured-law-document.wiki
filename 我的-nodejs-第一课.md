@@ -1,4 +1,4 @@
-久闻 nodejs 大名，我却从未尝试过。
+> 久闻 nodejs 大名，却未曾尝试过。
 
 我的一个程序需要实现 .txt 文件与由其生成的 .html 文件在文字内容上的校对，以作为端到端的程序正确性验证手段。技术上一个主要的前提就是，要能解析 HTML 文档并允许我在其中游走。正苦于 clojure 似乎没有维护得比较好的相关库呢。我琢磨着 javascript 肯定能胜任，毕竟平时的前端代码都包含了 HTML 文档的 DOM 操作啊。但现在我需要的是一个命令行脚本……哦，nodejs！ 
 
@@ -30,7 +30,7 @@ fs.readFile('tmp.txt', 'utf8', function (err, data) {
 ```
 ReferenceError: document is not defined
 ```
-我无知地认为 nodejs 会自带网页解析功能的@~@ 于是犹豫最初选择 nodejs 是否有必要了。没有网页解析，javascript 哪能跟 clojure 比 -_-!
+> 我无知地认为 nodejs 会自带网页解析功能的@~@ 于是犹豫最初选择 nodejs 是否有必要了。没有网页解析，javascript 哪能跟 clojure 比 -_-!
 
 搜索了一下怎么在 nodejs 上解析网页生成 DOM。我失望的劲儿慢慢缓过去了，开始意识到其实 nodejs 在解析网页方面依然有优势。技术上我还没本事做客观评价，但我相信一个社区的组成对其技术发展方向会有很大影响。nodejs 社区的开发者多来自前端，在 DOM 里游走是必备技能，同时前端开发者也是对 HTML 新标准跟进最及时的群体。那么他们用得最多的库应该不错！我选定了搜索结果第一条：[jsdom](https://github.com/tmpvar/jsdom)。
 
@@ -56,4 +56,4 @@ dom.env({
 
 过程中，我还畅快地使用了把 ES6 新功能。特别是 `for...of`和`Array.from` 在 String 上对多节字符的支持，让我想起了 golang 的 [for...range](https://blog.golang.org/strings#TOC_6.)。
 
-嗯，终于在 nodejs 平台上起航了 :+1: 。
+> 嗯，终于在 nodejs 平台上起航了 :+1: 。
