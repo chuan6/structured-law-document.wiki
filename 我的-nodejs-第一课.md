@@ -46,7 +46,7 @@ dom.env({
     file: 'index.html',
     done: function (err, window) {
         if (err) console.log(err);
-        console.log(window.document.querySelector('body').textContent);
+        console.log(window.document.body.textContent);
     }
 });
 ```
