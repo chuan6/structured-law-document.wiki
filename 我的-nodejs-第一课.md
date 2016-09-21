@@ -21,7 +21,7 @@ const fs = require('fs');
 另一个重要的点则是 fs 库所有异步函数的末尾参数都是 callback，而 callback 函数的第一个参数用来传递可能发生的异常，方便及时处理。搜索“readfile”，我找到了我要的函数。要实现读入文本文件并照样输出到命令行，只需要再指定文本的编码即可。比如：
 ```javascript
 fs.readFile('tmp.txt', 'utf8', function (err, data) {
-    if (err) console.log(err);
+    if (err) throw err;
     console.log(data);
 });
 ```
@@ -45,7 +45,7 @@ jsdom 有一个万能的函数 env，可以针对提供的任何配置生成 DOM
 dom.env({
     file: 'index.html',
     done: function (err, window) {
-        if (err) console.log(err);
+        if (err) throw err;
         console.log(window.document.body.textContent);
     }
 });
